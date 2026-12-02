@@ -19,7 +19,8 @@ import java.lang.annotation.Target;
 
 /**
  * The <code>ExpectNoJvmIssue</code> annotation profiles the JVM with <code>JDK Flight Recorder (JFR)</code>. Based on profiling, the annotation evaluates <a href="http://hirt.se/blog/?p=920"><i>JMC rules</i></a>
- *  (heuristics). For each rule, a score is attributed. The maximum score value is 100. The test will fail if one rule has a score greater than this expected (by
+ *  (heuristics). For each rule, a score is attributed. The maximum score value is 100. A rule giving no score gets the lowest score of its severity:
+ * 75 for WARNING, 25 for INFO, and 0 for OK. The test will fail if one rule has a score greater than this expected (by
  * default 60). Things like significant primitives to object conversions can be detected:
  * <br><br>
  * <h3>Example:</h3>
@@ -43,15 +44,8 @@ import java.lang.annotation.Target;
  * 'java.lang.Integer', which causes 45,6 MiB to be allocated. The most common call site is
  * 'org.quickperf.jvm.jmc.JmcJUnit4Tests$ClassWithFailingJmcRules$IntegerAccumulator.accumulateInteger(int):40'.</code>
  * </pre>
- * <pre>
- * With this annotation you can also detect that most of the time is spent to do garbage collection in your test. If you
- * have the following message in the console:
- * <code>
- * Rule: Stackdepth Setting Severity: WARNING Score: 97 Message: Some stack traces were truncated in this recording.
- * </code>
- * Then you can increase the stack depth value in this way:
- * <b>&#064;JvmOptions("-XX:FlightRecorderOptions=stackdepth=128")</b>
- * </pre>
+ * The rules checking the JVM or JFR configuration, the environment, or security, such as <i>Stackdepth Setting</i> or
+ * <i>Passwords in Java Arguments</i>, are not reported.
  */
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.METHOD, ElementType.TYPE})

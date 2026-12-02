@@ -73,7 +73,10 @@ public class JmcJunit5Tests {
 
         String errorReport = jUnit5TestsResult.getErrorReport();
         assertThat(errorReport).contains("JMC rules are expected to have score less than <50>.")
-                               .contains("Rule: Primitive To Object Conversion");
+                               .contains("Rule: Primitive To Object Conversion")
+                               .doesNotContain("{boxedAllocationRatio}")
+                               .doesNotContain("{largestAllocatedType}")
+                               .doesNotContain("''java.lang.Integer''");
 
     }
 
